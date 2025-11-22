@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Talentos Escolares</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+  <!-- jsPDF CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <!-- ASIDE / SIDEBAR -->
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="logo">SF</div>
+      <div class="site-title">Talentos<br>Escolares</div>
+    </div>
+
+    <nav class="nav">
+      <button id="bInicio" class="nav-btn">🏠 Inicio</button>
+      <button id="bArticulos" class="nav-btn">📰 Artículos</button>
+      <button id="bLogros" class="nav-btn">🌟 Logros</button>
+      <button id="bAprobaciones" class="nav-btn admin-only">📌 Aprobaciones</button>
+      <button id="bAcerca" class="nav-btn">🏫 Acerca</button>
+    </nav>
+
+    <div class="galeria-mini">
+      <!-- imágenes por defecto -->
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" alt="escuela">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="estudiantes">
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350" alt="arte">
+      <img src="https://images.unsplash.com/photo-1596495578065-8a82307a1ef5" alt="biblioteca">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1" alt="deporte">
+    </div>
+
+    <div class="account-controls">
+      <button id="btnAbrirLogin" class="btn-primary">🔐 Iniciar / Registrar</button>
+      <button id="logoutBtn" class="btn-ghost" style="display:none">Cerrar sesión</button>
+    </div>
+
+    <div id="notificacionesBox" class="card smallmuted" style="margin-top:12px">
+      <strong>Notificaciones</strong>
+      <div id="notifList" class="notif-list"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main id="mainWrap">
+
+    <!-- INICIO -->
+    <section id="inicio" class="page-section visible">
+      <h1 class="title">Talentos Escolares</h1>
+      <p class="lead">Comparte artículos, proyectos y logros de la comunidad educativa.</p>
+
+      <h2>Últimas publicacione(s)</h2>
+      <div id="ultimas-publicaciones" class="grid"></div>
+    </section>
+
+    <!-- ARTÍCULOS -->
+    <section id="articulos" class="page-section">
+      <h1 class="title">Artículos</h1>
+
+      <div class="card">
+        <h3>Crear publicación</h3>
+        <label>Categoría</label>
+        <select id="pubCategory">
+          <option>Arte</option><option>Deportes</option><option>Literatura</option>
+          <option>Ciencia</option><option>Música</option><option>Tecnología</option><option>Matematicas</option>
+        </select>
+        <input id="pubTitulo" placeholder="Título">
+        <textarea id="pubDescripcion" rows="4" placeholder="Descripción"></textarea>
+        <input id="pubImagen" placeholder="URL de la imagen (opc.)">
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button id="btnPublicar" class="btn-primary">Publicar</button>
+          <button id="btnClear" class="btn-ghost">Limpiar</button>
+        </div>
+        <small id="publishMsg" class="smallmuted"></small>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div>Filtrar por categoría:</div>
+          <select id="filterCategory">
+            <option value="Todas">Todas</option>
+            <option>Arte</option><option>Deportes</option><option>Literatura</option>
+            <option>Ciencia</option><option>Música</option><option>Tecnología</option><option>Matematicas</option>
+          </select>
+
+          <div style="margin-left:auto">
+            <small class="smallmuted">Buscar: </small>
+            <input id="searchInput" placeholder="Buscar por título">
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:12px">Publicaciones</h2>
+      <div id="listaPublicaciones" class="grid"></div>
+    </section>
+
+    <!-- APROBACIONES -->
+    <section id="aprobaciones" class="page-section">
+      <h1 class="title">Aprobaciones</h1>
+      <p class="smallmuted">Solo visible para Docente y Director.</p>
+      <div id="listaPendientes" class="grid"></div>
+    </section>
+
+    <!-- LOGROS -->
+    <section id="logros" class="page-section">
+      <h1 class="title">Logros</h1>
+      <div id="gridLogros" class="grid"></div>
+    </section>
+
+    <!-- ACERCA -->
+    <section id="acerca" class="page-section">
+      <h1 class="title">Historia del Colegio San Francisco</h1>
+      <p class="texto-acerca">El Colegio San Francisco, fundado hace más de 40 años, ... (texto de ejemplo).</p>
+      <img class="img-acerca" src="https://images.unsplash.com/photo-1588072432836-e10032774350" alt="colegio">
+    </section>
+
+  </main>
+
+  <!-- MODAL LOGIN / REGISTRO -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Iniciar / Registrar</h3>
+      <label>Nombre completo</label>
+      <input id="loginNombre" placeholder="Ej: Juan Pérez">
+      <label>Rol</label>
+      <select id="loginRol">
+        <option value="estudiante">Estudiante</option>
+        <option value="docente">Docente</option>
+        <option value="director">Director</option>
+      </select>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="btnLoginForm" class="btn-primary">Entrar</button>
+        <button id="btnCloseLogin" class="btn-ghost">Cancelar</button>
+      </div>
+      <small class="smallmuted">En este prototipo el login es simulado (sin contraseña).</small>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR PUBLICACIÓN -->
+  <div id="modalEdit" class="modal">
+    <div class="modal-content">
+      <h3>Editar publicación</h3>
+      <input id="editTitulo" placeholder="Título">
+      <select id="editCategory">
+        <option>Arte</option><option>Deportes</option><option>Literatura</option>
+        <option>Ciencia</option><option>Música</option><option>Tecnología</option><option>Matematicas</option>
+      </select>
+      <textarea id="editDescripcion" rows="4"></textarea>
+      <input id="editImagen" placeholder="URL de la imagen">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="btnSaveEdit" class="btn-primary">Guardar</button>
+        <button id="btnCancelEdit" class="btn-ghost">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGRO (detalle) -->
+  <div id="modalLogro" class="modal">
+    <div class="modal-content modal-logro">
+      <span id="cerrarLogro" class="cerrar">&times;</span>
+      <h2 id="logroTitulo"></h2>
+      <img id="logroImagen" class="logro-img" alt="">
+      <p><strong>Autor:</strong> <span id="logroAutor"></span></p>
+      <p id="logroDescripcion"></p>
+
+      <h4>Comentarios</h4>
+      <div id="logroComentarios" class="card"></div>
+
+      <textarea id="comentarioInput" placeholder="Escribe un comentario..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="btnComentar" class="btn-primary">Comentar</button>
+        <button id="btnLike" class="btn-ghost">❤️ Me gusta (<span id="likeCount">0</span>)</button>
+        <button id="btnPDF" class="btn-secondary">Descargar PDF</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

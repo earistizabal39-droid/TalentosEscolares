@@ -1,0 +1,76 @@
+/* RESET y base */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:#0b0f1a;color:#e6eef8}
+a{color:inherit;text-decoration:none}
+
+/* PALETA */
+:root{
+  --bg:#0b0f1a;
+  --card:#0f1724;
+  --muted:#9aa6bf;
+  --accent:#7b61ff;
+  --accent-2:#00d4ff;
+  --success:#2ecc71;
+  --danger:#ff6b6b;
+  --warn:#ffb86b;
+}
+
+/* LAYOUT */
+#sidebar{width:260px;position:fixed;left:0;top:0;bottom:0;padding:20px;background:#0f1724;border-right:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:48px;height:48;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#041026;font-weight:700}
+.site-title{font-weight:700}
+.nav{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.nav-btn{background:transparent;border:none;color:var(--muted);padding:10px;border-radius:8px;text-align:left;cursor:pointer}
+.nav-btn:hover{background:rgba(255,255,255,0.02);color:#fff}
+
+.galeria-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.galeria-mini img{width:100%;height:60px;object-fit:cover;border-radius:6px}
+
+/* contenedor main */
+main#mainWrap{margin-left:280px;padding:26px;min-height:100vh}
+
+/* secciones */
+.page-section{display:none}
+.page-section.visible{display:block}
+.title{font-size:28px;color:var(--accent-2);margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:16px}
+
+/* card y grid */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+
+/* publicaciones */
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.smallmuted{color:var(--muted);font-size:13px}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:10px 12px;border-radius:10px;color:#041026;cursor:pointer}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+.btn-secondary{background:var(--accent-2);border:none;padding:8px 10px;border-radius:8px;color:#041026;cursor:pointer}
+
+/* estados en tarjeta */
+.tag{display:inline-block;padding:6px 8px;border-radius:8px;font-size:12px}
+.tag.aprobado{background:var(--success);color:#041026}
+.tag.pendiente{background:var(--warn);color:#041026}
+.tag.rechazado{background:var(--danger);color:white}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.modal .modal-content{background:var(--card);padding:16px;border-radius:12px;width:640px;max-height:90vh;overflow:auto}
+.modal .modal-logro{width:760px}
+.cerrar{float:right;font-size:20px;cursor:pointer;color:var(--accent)}
+.logro-img{width:100%;height:240px;object-fit:cover;border-radius:8px;margin:8px 0}
+
+/* notificaciones */
+.notif-list{margin-top:8px;max-height:180px;overflow:auto}
+.notif-item{padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:6px;font-size:13px}
+
+/* editar modal smaller */
+#modalEdit .modal-content{width:520px}
+
+/* responsive */
+@media(max-width:900px){
+  #sidebar{position:relative;width:100%;height:auto;display:flex;flex-direction:row;gap:8px;padding:12px}
+  main#mainWrap{margin-left:0;padding:12px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+
